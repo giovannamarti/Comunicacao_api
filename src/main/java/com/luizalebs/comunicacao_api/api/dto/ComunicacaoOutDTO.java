@@ -14,6 +14,7 @@ import java.util.Date;
 @NoArgsConstructor
 @Builder
 @ToString
+@Data
 public class ComunicacaoOutDTO implements Serializable {
 
 

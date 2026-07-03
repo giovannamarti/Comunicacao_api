@@ -48,7 +48,7 @@ public class ComunicacaoController {
     @ApiResponse(responseCode = "404", description = "Agendamento não encontrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     public ResponseEntity<ComunicacaoOutDTO> cancelarStatus(@RequestParam String emailDestinatario) {
-        return ResponseEntity.ok(service.alterarStatusComunicacao(emailDestinatario));
+        return ResponseEntity.ok(service.CancelarStatusComunicacao(emailDestinatario));
     }
 
 }
