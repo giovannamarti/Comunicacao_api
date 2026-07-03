@@ -9,7 +9,6 @@ import com.luizalebs.comunicacao_api.infraestructure.repositories.ComunicacaoRep
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -18,35 +17,52 @@ public class ComunicacaoService {
     private final ComunicacaoRepository repository;
     private final ComunicacaoConverter comunicacaoConverter;
 
-
     public ComunicacaoOutDTO agendarComunicacao(ComunicacaoInDTO dto) {
-        if (Objects.isNull(dto)) {
-            throw new RuntimeException();
-        }
-        ComunicacaoEntity entity = comunicacaoConverter.paraEntity(dto);
-        entity.setStatusEnvio(StatusEnvioEnum.PENDENTE);
 
-        repository.save(entity);
-        ComunicacaoOutDTO outDTO = comunicacaoConverter.paraDTO(entity);
-        return outDTO;
+
+        if (dto == null) {
+            throw new IllegalArgumentException("DTO não pode ser nulo");
+        }
+
+
+        ComunicacaoEntity entity = comunicacaoConverter.paraEntity(dto);
+
+        if (entity == null) {
+            throw new IllegalStateException("Erro ao converter DTO para Entity");
+        }
+
+               entity.setStatusEnvio(StatusEnvioEnum.PENDENTE);
+
+
+        ComunicacaoEntity savedEntity = repository.save(entity);
+
+
+        return comunicacaoConverter.paraDTO(savedEntity);
     }
 
     public ComunicacaoOutDTO buscarStatusComunicacao(String emailDestinatario) {
+
         ComunicacaoEntity entity = repository.findByEmailDestinatario(emailDestinatario);
-        if (Objects.isNull(entity)) {
-            throw new RuntimeException();
+
+        if (entity == null) {
+            throw new IllegalArgumentException("Comunicação não encontrada");
         }
+
         return comunicacaoConverter.paraDTO(entity);
     }
 
-    public ComunicacaoOutDTO alterarStatusComunicacao(String emailDestinatario) {
-        ComunicacaoEntity entity = repository.findByEmailDestinatario(emailDestinatario);
-        if (Objects.isNull(entity)) {
-            throw new RuntimeException();
-        }
-        entity.setStatusEnvio(StatusEnvioEnum.CANCELADO);
-        repository.save(entity);
-        return (comunicacaoConverter.paraDTO(entity));
-    }
+    public ComunicacaoOutDTO CancelarStatusComunicacao(String emailDestinatario) {
 
+        ComunicacaoEntity entity = repository.findByEmailDestinatario(emailDestinatario);
+
+        if (entity == null) {
+            throw new IllegalArgumentException("Comunicação não encontrada");
+        }
+
+        entity.setStatusEnvio(StatusEnvioEnum.CANCELADO);
+
+        ComunicacaoEntity updatedEntity = repository.save(entity);
+
+        return comunicacaoConverter.paraDTO(updatedEntity);
+    }
 }

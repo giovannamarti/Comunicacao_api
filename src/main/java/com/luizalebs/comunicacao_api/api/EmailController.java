@@ -8,24 +8,24 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-    @RestController
-    @RequestMapping("/email")
-    public class EmailController {
+@RestController
+@RequestMapping("/email")
+public class EmailController {
 
-        private final EmailService emailService;
+    private final EmailService emailService;
 
-        public EmailController(EmailService emailService) {
-            this.emailService = emailService;
-        }
-
-        @PostMapping("/enviar")
-        public ResponseEntity<String> enviarEmail(@RequestBody EmailRequestDTO dto) {
-
-
-            System.out.println("DTO recebido: " + dto);
-
-            emailService.enviarEmail(dto);
-
-            return ResponseEntity.ok("E-mail enviado com sucesso");
-        }
+    public EmailController(EmailService emailService) {
+        this.emailService = emailService;
     }
+
+    @PostMapping("/enviar")
+    public ResponseEntity<String> enviarEmail(@RequestBody EmailRequestDTO dto) {
+
+
+        System.out.println("DTO recebido: " + dto);
+
+        emailService.enviarEmail(dto);
+
+        return ResponseEntity.ok("E-mail enviado com sucesso");
+    }
+}
