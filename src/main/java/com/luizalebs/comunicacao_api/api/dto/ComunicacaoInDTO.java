@@ -23,6 +23,7 @@ public class ComunicacaoInDTO implements Serializable {
     private String nomeDestinatario;
     private String emailDestinatario;
     private String telefoneDestinatario;
+    private String assunto;
     private String mensagem;
     private ModoEnvioEnum modoDeEnvio;
     @JsonIgnore

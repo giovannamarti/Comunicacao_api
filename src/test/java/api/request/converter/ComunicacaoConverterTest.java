@@ -60,6 +60,7 @@ public class ComunicacaoConverterTest {
                 "usuario",
                 "usuario@email.com",
                 "1234-6789",
+                "Comunicacao",
                 "Hello World",
                 ModoEnvioEnum.EMAIL,
                 StatusEnvioEnum.PENDENTE);
@@ -69,6 +70,7 @@ public class ComunicacaoConverterTest {
                 "usuario",
                 "usuario@email.com",
                 "1234-6789",
+                "Comunicacao",
                 "Hello World",
                 ModoEnvioEnum.EMAIL,
                 StatusEnvioEnum.PENDENTE);

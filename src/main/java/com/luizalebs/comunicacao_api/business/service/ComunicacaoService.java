@@ -9,6 +9,10 @@ import com.luizalebs.comunicacao_api.infraestructure.repositories.ComunicacaoRep
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.sql.SQLOutput;
+import java.time.LocalDateTime;
+import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor
@@ -49,9 +53,17 @@ public class ComunicacaoService {
         }
 
         return comunicacaoConverter.paraDTO(entity);
+
     }
 
-    public ComunicacaoOutDTO CancelarStatusComunicacao(String emailDestinatario) {
+    public List<ComunicacaoOutDTO> buscaTarefasAgendadasPorPeriodo(LocalDateTime dataInicial, LocalDateTime dataFinal) {
+
+        return
+
+                comunicacaoConverter.paraListaDTO(repository.findBydataHoraEnvioBetween(dataInicial, dataFinal));
+    }
+
+    public ComunicacaoOutDTO cancelarStatusComunicacao(String emailDestinatario) {
 
         ComunicacaoEntity entity = repository.findByEmailDestinatario(emailDestinatario);
 
