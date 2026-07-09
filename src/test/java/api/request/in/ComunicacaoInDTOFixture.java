@@ -13,12 +13,13 @@ public class ComunicacaoInDTOFixture {
             String nomeDestinatario,
             String emailDestinatario,
             String telefoneDestinatario,
+            String assunto,
             String mensagem,
             ModoEnvioEnum modoDeEnvio,
             StatusEnvioEnum statusEnvio) {
 
         return new ComunicacaoInDTO(dataHoraEnvio, nomeDestinatario, emailDestinatario,
-                telefoneDestinatario, mensagem, modoDeEnvio, statusEnvio);
+                telefoneDestinatario, assunto, mensagem, modoDeEnvio, statusEnvio);
     }
 
 

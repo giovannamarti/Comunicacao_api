@@ -6,6 +6,7 @@ import lombok.*;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 @Getter
@@ -24,7 +25,7 @@ public class ComunicacaoEntity implements Serializable {
     private Long id;
 
     @Column(name = "HORA_ENVIO", nullable = false)
-    private Date dataHoraEnvio;
+    private LocalDateTime dataHoraEnvio;
 
     @Column(name = "NOME_DESTINATARIO", nullable = false)
     private String nomeDestinatario;
@@ -34,6 +35,9 @@ public class ComunicacaoEntity implements Serializable {
 
     @Column(name = "TELEFONE_DESTINATARIO")
     private String telefoneDestinatario;
+
+    @Column(name = "ASSUNTO", nullable = false)
+    private String assunto;
 
     @Column(name = "MENSAGEM", nullable = false)
     private String mensagem;
