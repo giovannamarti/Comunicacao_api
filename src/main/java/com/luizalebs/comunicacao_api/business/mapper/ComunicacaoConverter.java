@@ -8,7 +8,9 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+import javax.swing.text.html.parser.Entity;
 import java.time.Clock;
+import java.util.List;
 
 
 //@Component
@@ -21,6 +23,8 @@ public interface ComunicacaoConverter {
     ComunicacaoEntity paraEntity(ComunicacaoInDTO dto);
 
     ComunicacaoOutDTO paraDTO(ComunicacaoEntity entity);
+
+    List<ComunicacaoOutDTO> paraListaDTO(List<ComunicacaoEntity> entity);
 
 
 }

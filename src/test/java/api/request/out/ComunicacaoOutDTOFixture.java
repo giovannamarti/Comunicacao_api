@@ -14,12 +14,13 @@ public class ComunicacaoOutDTOFixture {
                 String nomeDestinatario,
                 String emailDestinatario,
                 String telefoneDestinatario,
+                String assunto,
                 String mensagem,
                 ModoEnvioEnum modoDeEnvio,
                 StatusEnvioEnum statusEnvio) {
 
                 return new ComunicacaoOutDTO(dataHoraEnvio, nomeDestinatario, emailDestinatario,
-                        telefoneDestinatario, mensagem, modoDeEnvio, statusEnvio);
+                        telefoneDestinatario,assunto, mensagem, modoDeEnvio, statusEnvio);
         }
 
 

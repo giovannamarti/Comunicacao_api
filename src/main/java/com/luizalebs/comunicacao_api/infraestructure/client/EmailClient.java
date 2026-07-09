@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
-@FeignClient(name = "notificacao", url = "${notificacao.url}")
+@FeignClient(name = "notificacao", url = "${notificacao.urlcompleta}")
 public interface EmailClient {
 
     @PostMapping

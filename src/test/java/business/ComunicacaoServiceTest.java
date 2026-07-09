@@ -70,6 +70,7 @@ public class ComunicacaoServiceTest {
                 "usuario",
                 "usuario@email.com",
                 "1234-6789",
+                "Comunicacao",
                 "Hello World",
                 ModoEnvioEnum.EMAIL,
                 StatusEnvioEnum.PENDENTE);
@@ -79,6 +80,7 @@ public class ComunicacaoServiceTest {
                 "usuario",
                 "usuario@email.com",
                 "1234-6789",
+                "Comunicacao",
                 "Hello World",
                 ModoEnvioEnum.EMAIL,
                 StatusEnvioEnum.PENDENTE);
@@ -146,7 +148,7 @@ public class ComunicacaoServiceTest {
                 .thenReturn(comunicacaoOutDTO);
 
         // ACT
-        comunicacaoService.CancelarStatusComunicacao("usuario@gmail.com");
+        comunicacaoService.cancelarStatusComunicacao("usuario@gmail.com");
 
         // ASSERT
         assertEquals(StatusEnvioEnum.CANCELADO, comunicacaoEntity.getStatusEnvio());
