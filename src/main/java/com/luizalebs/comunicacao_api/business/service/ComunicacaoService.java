@@ -35,7 +35,7 @@ public class ComunicacaoService {
             throw new IllegalStateException("Erro ao converter DTO para Entity");
         }
 
-               entity.setStatusEnvio(StatusEnvioEnum.PENDENTE);
+        entity.setStatusEnvio(StatusEnvioEnum.PENDENTE);
 
 
         ComunicacaoEntity savedEntity = repository.save(entity);
@@ -76,5 +76,23 @@ public class ComunicacaoService {
         ComunicacaoEntity updatedEntity = repository.save(entity);
 
         return comunicacaoConverter.paraDTO(updatedEntity);
+
+    }
+
+    public ComunicacaoOutDTO alterarStatusComunicacao(String emailDestinatario) {
+
+        ComunicacaoEntity entity = repository.findByEmailDestinatario(emailDestinatario);
+
+        if (entity == null) {
+            throw new IllegalArgumentException("Comunicação não encontrada");
+        }
+
+        entity.setStatusEnvio(StatusEnvioEnum.ENVIADO);
+
+        ComunicacaoEntity updatedEntity = repository.save(entity);
+
+        return comunicacaoConverter.paraDTO(updatedEntity);
+
+
     }
 }
