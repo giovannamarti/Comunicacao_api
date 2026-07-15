@@ -12,4 +12,5 @@ public interface ComunicacaoRepository extends CrudRepository<ComunicacaoEntity,
                                                        LocalDateTime dataFinal);
 
     ComunicacaoEntity findByEmailDestinatario(String nomeDestinatario);
+
 }

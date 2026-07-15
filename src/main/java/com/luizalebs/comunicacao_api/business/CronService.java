@@ -5,6 +5,8 @@ import com.luizalebs.comunicacao_api.api.dto.ComunicacaoOutDTO;
 import com.luizalebs.comunicacao_api.api.dto.EmailRequestDTO;
 import com.luizalebs.comunicacao_api.business.service.ComunicacaoService;
 import com.luizalebs.comunicacao_api.business.service.EmailService;
+import com.luizalebs.comunicacao_api.infraestructure.enums.StatusEnvioEnum;
+import com.luizalebs.comunicacao_api.infraestructure.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -17,8 +19,9 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class CronService {
-    private final ComunicacaoService service;
+    private final ComunicacaoService comunicacaoService;
     private final EmailService emailService;
+
 
 
     @Value("${comunicacao.email}")
@@ -30,14 +33,29 @@ public class CronService {
     public void buscaporperiodo() {
 
 
-        LocalDateTime horaFutura = LocalDateTime.now().plusHours(1);
+
+        LocalDateTime horaFutura = LocalDateTime.now().minusMinutes(20);
         LocalDateTime horaFutureMaisCinco = LocalDateTime.now().plusHours(1).plusMinutes(5);
 
 
-        List<ComunicacaoOutDTO> listaAgendamentos = service.buscaTarefasAgendadasPorPeriodo(horaFutura, horaFutureMaisCinco);
+        List<ComunicacaoOutDTO> listaAgendamentos = comunicacaoService.buscaTarefasAgendadasPorPeriodo(horaFutura, horaFutureMaisCinco);
         listaAgendamentos.stream()
-                .map(EmailRequestDTO::new)
-                .forEach(emailService::enviarEmail);
+                .filter(agendamento -> agendamento.getStatusEnvio().equals(StatusEnvioEnum.PENDENTE))
+                .forEach(agendamento -> {
+                    try {
+                        EmailRequestDTO email = new EmailRequestDTO(agendamento);
+
+                        emailService.enviarEmail(email);
+                        comunicacaoService.alterarStatusComunicacao(agendamento.getEmailDestinatario());
+
+                    } catch (Exception e) {
+                        throw new ResourceNotFoundException("Erro na operação de envio", e.getCause());
+
+                    }
+                });
+
+
+
 
 
     }
